@@ -30,12 +30,12 @@ Ucronía ambientada en 1492: la peste negra nunca retrocedió y acabó con los r
 | Área | Qué se implementó |
 |---|---|
 | Mundo | Zona 1 como mapa continuo de 128 × 96 casillas: castillo de la Orden, villa, muralla y más de 25 estructuras. Interiores como escenas propias (dormitorio, sala capitular) con transición al cruzar la puerta |
-| Combate | Por turnos al estilo Stoneshard: probabilidad de acierto según precisión y esquiva (entre 5 % y 95 %), críticos con daño ×1,5, perforación contra armadura y desgaste del equipo. Armas cuerpo a cuerpo y a distancia (arco con flechas, alcance 7) |
-| IA y NPCs | Enemigos que detectan y persiguen al jugador, NPCs caminantes y fijos, el Elder con diálogo, la guardia de la villa y animales de granja que persisten entre partidas |
+| Combate | Por turnos: probabilidad de acierto según precisión y esquiva, críticos con daño, perforación contra armadura y desgaste del equipo. Armas cuerpo a cuerpo y a distancia |
+| IA y NPCs | Enemigos que detectan y persiguen al jugador, NPCs caminantes y fijos, diálogos, la guardia de la villa y animales de granja que persisten entre partidas |
 | Inventarios | Mochila, cofres y cadáveres con la misma lógica: apilar, equipar, transferir conservando el desgaste y "tomar todo" hasta el límite de peso |
 | Personaje | Equipo visible por capas (casco, torso, capa, guantes, grebas, botas) y expresiones de daño y enfermedad |
 | Interfaz | HUD con barras de estado, arma equipada, registro de eventos y accesos rápidos; menú de clic derecho; perfiles de guardado; pausa; opciones; música y efectos de sonido |
-| Narrativa | Cinemática inicial: el vigía avisa que el Elder llama al jugador |
+| Narrativa | Cinemática inicial |
 
 ---
 
@@ -53,7 +53,7 @@ Black Hopes se diseñó con las mismas prácticas que protegen a un sistema que 
 
 **Validación de entradas.** Los nombres de perfil se normalizan y se verifica que no existan duplicados antes de crear una partida. Los errores se informan al jugador con un mensaje claro, sin fallar en silencio.
 
-**Pruebas negativas.** Suites de pruebas en SQL que intentan romper el esquema a propósito (guardar una espada como consumible, valores fuera de rango, cambiar el tipo de un ítem que ya tiene subtipo) y verifican que la base de datos lo rechace. Otras suites comprueban que el consumo de objetos descuente exactamente lo que debe.
+**Pruebas negativas.** Suites de pruebas en SQL que intentan romper el esquema a propósito y verifican que la base de datos lo rechace. Otras suites comprueban que el consumo de objetos descuente exactamente lo que debe.
 
 **Control de cambios.** Desarrollo en ramas por funcionalidad, integradas mediante pull requests (29 PR y más de 200 commits). El esquema tiene versión (`PRAGMA user_version`) y los recursos gráficos aprobados se protegen con una verificación por hash que impide sobrescribirlos por error.
 
@@ -78,9 +78,9 @@ flowchart LR
     DB -->|"transacciones<br/>parametrizadas"| SQL
 ```
 
-- **DatabaseManager**: instancia única que inicializa y valida el esquema, activa las claves foráneas y ejecuta las consultas en un hilo de trabajo, con transacciones y reversión automática ante errores.
-- **GameState**: estado de la partida en memoria (inventarios, contenedores, efectos activos), sincronizado con la base de datos en cada guardado.
-- **TurnManager y Combate**: el reloj de turnos coordina al jugador, los enemigos y los NPCs; el combate resuelve acierto, crítico, daño y desgaste.
+- **Gestion base de datos**: instancia única que inicializa y valida el esquema, activa las claves foráneas y ejecuta las consultas en un hilo de trabajo, con transacciones y reversión automática ante errores.
+- **Estado del juego**: estado de la partida en memoria (inventarios, contenedores, efectos activos), sincronizado con la base de datos en cada guardado.
+- **Gestion de turnos y Combate**: el reloj de turnos coordina al jugador, los enemigos y los NPCs; el combate resuelve acierto, crítico, daño y desgaste.
 - **Población**: los enemigos, contenedores y animales de cada mapa se leen desde la base de datos, no desde la escena, para que el mundo sea persistente.
 - **Jerarquía de ítems**: una clase base `Item` con subclases (`Weapon`, `Armor`, `Ammo`, `Consumable`) que reflejan la jerarquía de la base de datos.
 
