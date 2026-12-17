@@ -7,7 +7,6 @@ Desarrollado por Sergio Aguirre Pardo y Benjamín Nudelman Ruiz · **Versión Al
 
 [![Cinemática inicial de Black Hopes](docs/video/cinematica.gif)](docs/video/black-hopes-cinematica.mp4)
 
-*Cinemática inicial de la Alpha: el vigía avisa al caballero que el Elder lo llama. Haz clic en la imagen para ver el video en alta calidad y con sonido.*
 
 > El código fuente está en un repositorio privado. Aquí se muestra el diseño, la arquitectura, las prácticas de desarrollo y el estado de la versión presentada.
 
